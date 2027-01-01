@@ -1,0 +1,6 @@
+# A small deterministic controller. State names do not grow along transitions,
+# which keeps v1.0.3's current trace allocation path within its allocated size.
+$START${'S'} | ('GO')$READY$, (@)$FAIL$;
+$READY${'A'} | ('STOP')$DONE$, (@)$FAIL$;
+$DONE${'A'};
+$FAIL$;
