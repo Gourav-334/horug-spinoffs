@@ -1,0 +1,14 @@
+{
+  "study_id": "replace-with-registered-study-id",
+  "model": {"provider": null, "name": null, "version_or_snapshot": null},
+  "reasoning_budget": null,
+  "tool_permissions": null,
+  "execution_environment": {"os": "Ubuntu", "release": null, "container_or_host_id": null},
+  "task_spec_hash": null,
+  "acceptance_oracle_hash": null,
+  "starting_fixture_pair_id": null,
+  "documentation_access": {"horug_docs_available_to_horug_track": true, "docs_token_count": null},
+  "trial_count_planned": null,
+  "counterbalancing_plan": "randomized paired order; record the seed",
+  "notes": "Replace nulls with controlled values before collecting a trial."
+}

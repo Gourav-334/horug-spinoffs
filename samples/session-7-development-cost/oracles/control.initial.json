@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "task_id": "control.initial",
+  "contract": "Adapter accepts --case-json PATH and prints one JSON object.",
+  "cases": [
+    {"id":"start-initialization", "input":{"initial_state":"IDLE","events":["START"]}, "expected":{"state":"INITIALIZING","accepted":true}},
+    {"id":"illegal-run-from-idle", "input":{"initial_state":"IDLE","events":["RUN"]}, "expected":{"state":"IDLE","accepted":false}}
+  ]
+}

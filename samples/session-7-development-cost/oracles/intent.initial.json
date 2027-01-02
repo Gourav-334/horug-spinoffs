@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "task_id": "intent.initial",
+  "contract": "Adapter accepts --case-json PATH and prints one JSON object.",
+  "cases": [
+    {"id":"service-start", "input":{"text":"please start the database service"}, "expected":{"intent":"START_SERVICE","parameters":{"service":"database"}}},
+    {"id":"conflicting-intents", "input":{"text":"start the service and stop the service"}, "expected":{"intent":"UNKNOWN"}}
+  ]
+}

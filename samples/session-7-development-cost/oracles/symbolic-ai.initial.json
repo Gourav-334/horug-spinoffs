@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "task_id": "symbolic-ai.initial",
+  "contract": "Adapter accepts --case-json PATH and prints one JSON object.",
+  "cases": [
+    {"id":"device-configuration-failure", "input":{"facts":["device_has_power","network_unreachable","local_interface_active","gateway_unreachable"],"scenario":"device_diagnostics"}, "expected":{"conclusions":["potential_network_configuration_failure"]}}
+  ]
+}

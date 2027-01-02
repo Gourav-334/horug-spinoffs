@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "task_id": "extraction.initial",
+  "contract": "Adapter accepts --case-json PATH and prints one JSON object.",
+  "cases": [
+    {"id":"multiple-log-entities", "input":{"text":"2026-12-31 10:30:00 ERROR service=database code=503 host=192.168.1.10"}, "expected":{"entities":{"$contains":[{"type":"DATE","value":"2026-12-31","start_byte":0,"end_byte":10,"valid":true},{"type":"TIME","value":"10:30:00","start_byte":11,"end_byte":19,"valid":true},{"type":"SEVERITY","value":"ERROR","start_byte":20,"end_byte":25,"valid":true},{"type":"KEY_VALUE","value":"code=503","start_byte":43,"end_byte":51,"valid":true},{"type":"ERROR_CODE","value":"503","start_byte":48,"end_byte":51,"valid":true},{"type":"IPV4","value":"192.168.1.10","start_byte":57,"end_byte":69,"valid":true}]}}},
+    {"id":"invalid-ip-octet", "input":{"text":"host=999.1.1.1"}, "expected":{"entities":{"$contains":[{"type":"IPV4","value":"999.1.1.1","start_byte":5,"end_byte":14,"valid":false}]}}}
+  ]
+}

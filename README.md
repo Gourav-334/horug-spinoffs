@@ -3,6 +3,28 @@
 Presentation-ready examples showing how to use EFLAM's HORUG runtime together
 with C. Each session's sample is kept under `samples/`.
 
+## Quick start on Ubuntu
+
+```sh
+sudo apt-get update
+sudo apt-get install -y build-essential cmake git python3
+git clone --recurse-submodules https://github.com/Gourav-334/horug-spinoffs.git
+cd horug-spinoffs
+./samples/run_all.sh
+./samples/session-3-control-system/build/equipment_controller --determinism-test
+```
+
+If the repository was cloned without submodules, run
+`git submodule update --init --recursive` before building. CMake and a C11
+compiler are required for Sessions 1–6. Session 7 requires Python 3 and uses
+only its standard library.
+
+See [the architecture and capability matrix](samples/ARCHITECTURE_AND_CAPABILITIES.md)
+for the division between HORUG transitions and C host logic, limitations, and
+instructions for adding another sample. See the [Session 8 engineering
+report](samples/SESSION_8_ENGINEERING_REPORT.md) for test results and remaining
+research gaps.
+
 ## Session 1: Symbolic AI and rule-based reasoning
 
 The device-diagnostics sample uses HORUG v1.1.4 to control a finite sequence of
@@ -56,3 +78,11 @@ then routes each candidate through declarative HORUG patterns. It returns JSON
 with original byte offsets and an explainable transition trace, and includes an
 annotated corpus and a conventional C pattern reference. See [the extraction
 sample guide](samples/session-6-information-extraction/README.md).
+
+## Session 7: AI development cost evaluation
+
+The research harness pairs conventional and HORUG task prompts across six
+benchmark categories and six change types. It records raw artifacts, measured
+runner data, optional provider telemetry, and reports only successful paired
+comparisons. No model trials or cost-reduction claims are included. See [the
+research harness guide](samples/session-7-development-cost/README.md).

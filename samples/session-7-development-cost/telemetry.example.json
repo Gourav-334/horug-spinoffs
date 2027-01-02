@@ -1,0 +1,32 @@
+{
+  "conventional": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "retry_attempts": null,
+    "api_cost": null,
+    "task_completion_seconds": null,
+    "runtime_latency_ms": null,
+    "peak_memory_kb": null,
+    "handwritten_lines": null,
+    "generated_lines": null,
+    "source": null
+  },
+  "horug": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "retry_attempts": null,
+    "api_cost": null,
+    "task_completion_seconds": null,
+    "runtime_latency_ms": null,
+    "peak_memory_kb": null,
+    "handwritten_lines": null,
+    "generated_lines": null,
+    "source": null
+  }
+}

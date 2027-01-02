@@ -1,0 +1,62 @@
+{
+  "catalog_version": 1,
+  "categories": [
+    {
+      "id": "symbolic-ai",
+      "specification": "Implement deterministic device diagnosis over facts and IF-THEN rules. Facts are explicit strings, rules have ordered conditions and conclusions, duplicates are prevented, contradictions are reported, and evaluation terminates on fixpoint or a documented bound. Emit an explanation trace.",
+      "acceptance_oracle": "Freeze an independent fact/rule fixture and expected conclusions plus traces. Both track test commands must run the same fixture and oracle.",
+      "conventional_shape": "C fact store and hand-coded rule loop",
+      "horug_shape": "HORUG finite reasoning/control paths plus required C inference and fact management",
+      "variants": {"initial":"Initial task: implement the stated device-diagnosis rule engine.","feature":"Add a DHCP lease-expired fact and a rule that derives address-assignment failure, with an explanation.","behavior-change":"Change conflict resolution to choose the lowest numeric rule priority, then declaration order; update the expected cases.","bug-fix":"The starter has a defect where deriving an existing fact causes an endless loop. Fix it and preserve the bounded-cycle behavior.","refactor":"Separate fact storage, condition evaluation, and explanation formatting without changing outcomes.","extend-rules":"Add two rules for DNS resolution failure and gateway reachability, including a multi-step conclusion."}
+    },
+    {
+      "id": "nlp",
+      "specification": "Recognize a documented controlled English subset with tokenization, lexical classes, declarative sentences, questions, imperatives, selected invalid structures, and selected morphology. Return structured tokens and pattern traces.",
+      "acceptance_oracle": "Freeze the same labeled sentence corpus and expected structured results for both implementations.",
+      "conventional_shape": "C tokenizer and pattern recognizer",
+      "horug_shape": "HORUG grammar-pattern recognition plus required C tokenization and result construction",
+      "variants": {"initial":"Initial task: implement the controlled English recognizer described above.","feature":"Add recognition for a simple negative declarative sentence and its structured pattern output.","behavior-change":"Change the supported question policy so auxiliary-first questions are accepted, while unsupported embedded clauses remain rejected.","bug-fix":"The starter drops a sentence-final period from its source token span. Fix span preservation and retain normalization behavior.","refactor":"Separate scanning, lexical classification, pattern routing, and result formatting without changing corpus outputs.","extend-rules":"Add two declarative patterns: adjective-noun copular statements and auxiliary-first yes/no questions."}
+    },
+    {
+      "id": "control",
+      "specification": "Implement an event-driven equipment simulation with IDLE, INITIALIZING, READY, RUNNING, PAUSED, FAULT, RECOVERY, and SHUTDOWN states. Define legal transitions, invalid-event policy, actions, and deterministic traces.",
+      "acceptance_oracle": "Freeze legal, illegal, fault, recovery, restart, and repeated-sequence cases. Both tracks use identical event sequences and expected states/actions.",
+      "conventional_shape": "C switch-case state machine",
+      "horug_shape": "HORUG transition definitions plus required C actions and event integration",
+      "variants": {"initial":"Initial task: implement the simulated equipment controller described above.","feature":"Add a MAINTENANCE state reachable from READY and returnable to READY after maintenance completion.","behavior-change":"Change STOP while PAUSED to enter SHUTDOWN directly; keep all other transitions identical.","bug-fix":"The starter accepts RUN from IDLE. Fix the illegal transition and retain deterministic rejection traces.","refactor":"Separate transition lookup, action handling, and trace formatting without changing event results.","extend-rules":"Add the MAINTENANCE transitions and a RESET-to-RECOVERY path from FAULT, with tests for both."}
+    },
+    {
+      "id": "npc",
+      "specification": "Implement guard, merchant, and quest-giver NPC behavior with independent instances, event-driven state changes, dialogue, invalid interaction policies, and reproducible scenarios.",
+      "acceptance_oracle": "Freeze scenario scripts and expected per-instance states, dialogue identifiers, and actions. Run them identically in both tracks.",
+      "conventional_shape": "C state logic and dialogue dispatch",
+      "horug_shape": "HORUG archetype transition definitions plus required C world, dialogue, and instance state",
+      "variants": {"initial":"Initial task: implement the three NPC archetypes and independent instances.","feature":"Add a temporary guard search state after investigate_timeout and return it to patrol on search_complete.","behavior-change":"Change a merchant who lacks stock from Refuse to an explicit OutOfStock dialogue state.","bug-fix":"The starter shares mutable state between two instances of the same archetype. Fix isolation and preserve shared definitions.","refactor":"Separate event routing, world conditions, and dialogue selection without changing scenario outputs.","extend-rules":"Add guard search transitions and a merchant stock-restock transition, each with reproducible scenarios."}
+    },
+    {
+      "id": "intent",
+      "specification": "Route a controlled set of command phrasings to OPEN_APPLICATION, GET_STATUS, START_SERVICE, STOP_SERVICE, RESTART_SERVICE, SEARCH, GET_HELP, or UNKNOWN. Define ambiguity, unsupported requests, and parameter extraction policies.",
+      "acceptance_oracle": "Freeze a labeled command dataset including paraphrases, conflicts, malformed cases, and out-of-scope requests. Both tracks return the same expected records.",
+      "conventional_shape": "C tokenizer and pattern matcher",
+      "horug_shape": "HORUG intent patterns plus required C normalization and parameter mapping",
+      "variants": {"initial":"Initial task: implement the controlled command router and labeled dataset.","feature":"Add a SCHEDULE_TASK intent with a required task-name parameter and two supported phrasings.","behavior-change":"Treat commands containing two distinct supported intents as UNKNOWN with an explicit conflict explanation.","bug-fix":"The starter accepts a command with an unexpected trailing parameter. Reject it and retain valid parameter extraction.","refactor":"Separate normalization, pattern selection, parameter extraction, and explanation output without changing labels.","extend-rules":"Add SCHEDULE_TASK and CANCEL_TASK intents with parameters and labeled positive, negative, and conflict cases."}
+    },
+    {
+      "id": "extraction",
+      "specification": "Extract emails, dates/times, IPv4, identifiers, error codes, severities, numbers, and key-value fields from logs. Preserve exact byte spans, report semantic invalidity, and define overlap/repetition policies.",
+      "acceptance_oracle": "Freeze an annotated corpus with exact type/value/span/validity records. Both tracks run the same independent comparison oracle.",
+      "conventional_shape": "C scanner, regular expressions, or hand-coded patterns",
+      "horug_shape": "HORUG entity/field patterns plus required C candidate spans and semantic validation",
+      "variants": {"initial":"Initial task: implement the log entity extractor and exact-span annotated corpus.","feature":"Add a hexadecimal correlation identifier entity with exact source-byte spans.","behavior-change":"Change repeated key-value handling to preserve every occurrence and also emit a deterministic last-value summary field.","bug-fix":"The starter computes offsets after UTF-8 normalization rather than in original input bytes. Fix exact byte spans.","refactor":"Separate token scanning, HORUG recognition, semantic validation, and JSON serialization without changing records.","extend-rules":"Add hexadecimal correlation identifiers and duration values with units, including malformed and boundary cases."}
+    }
+  ],
+  "operations": [
+    {"id":"initial", "label":"initial implementation", "prompt":"Implement the complete category specification from the supplied clean starting repository. Produce a runnable application and pass the frozen acceptance oracle."},
+    {"id":"feature", "label":"feature addition", "prompt":"Add one predeclared feature variant to the existing implementation. Keep all prior behavior and pass the unchanged plus new acceptance cases."},
+    {"id":"behavior-change", "label":"behavior modification", "prompt":"Change one predeclared rule or transition behavior while preserving unrelated behavior. Implement the exact changed expected cases and pass regression tests."},
+    {"id":"bug-fix", "label":"bug fix", "prompt":"Fix one preseeded defect described by a reproducible failing case. Do not modify the acceptance oracle. Pass the defect case and regression suite."},
+    {"id":"refactor", "label":"refactoring", "prompt":"Refactor the predeclared implementation for maintainability while preserving all externally observed results and traces. Pass the unchanged acceptance suite."},
+    {"id":"extend-rules", "label":"rule or transition extension", "prompt":"Add the predeclared rule or transition set extension using the track's intended representation. Preserve existing behavior and pass all acceptance cases."}
+  ],
+  "task_expansion": "Each category paired with each operation forms one task id: category-id.operation-id."
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "task_id": "nlp.initial",
+  "contract": "Adapter accepts --case-json PATH and prints one JSON object.",
+  "cases": [
+    {"id":"imperative", "input":{"text":"Open the door."}, "expected":{"accepted":true,"pattern":"imperative"}},
+    {"id":"unsupported-clause", "input":{"text":"The player who arrived kicked the ball."}, "expected":{"accepted":false}}
+  ]
+}

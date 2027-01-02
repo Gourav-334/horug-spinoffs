@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "run_id", "created_utc", "task_id", "trial", "execution_order", "tracks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string"},
+    "created_utc": {"type": "string", "format": "date-time"},
+    "task_id": {"type": "string"},
+    "category": {"type": "string"},
+    "operation": {"type": "string"},
+    "trial": {"type": "integer", "minimum": 1},
+    "execution_order": {"type": "array", "items": {"enum": ["conventional", "horug"]}, "minItems": 2, "maxItems": 2},
+    "random_seed": {"type": "integer"},
+    "configuration": {"type": "object"},
+    "artifacts": {"type": "string"},
+    "tracks": {
+      "type": "object",
+      "required": ["conventional", "horug"],
+      "properties": {
+        "conventional": {"$ref": "#/$defs/track"},
+        "horug": {"$ref": "#/$defs/track"}
+      }
+    },
+    "claims": {"type": "object"}
+  },
+  "$defs": {
+    "track": {
+      "type": "object",
+      "required": ["agent", "acceptance", "telemetry_status"],
+      "properties": {
+        "workspace_before": {"type": "object"},
+        "workspace_after": {"type": "object"},
+        "changed_file_count": {"type": ["integer", "null"]},
+        "changed_source_lines": {"type": ["integer", "null"]},
+        "agent": {"type": "object"},
+        "acceptance": {"type": "object"},
+        "telemetry_status": {"enum": ["provided", "unavailable"]},
+        "telemetry": {"type": "object"}
+      }
+    }
+  }
+}

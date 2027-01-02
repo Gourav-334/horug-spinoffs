@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "task_id": "npc.initial",
+  "contract": "Adapter accepts --case-json PATH and prints one JSON object.",
+  "cases": [
+    {"id":"guard-threat", "input":{"archetype":"guard","initial_state":"Idle","events":["threat_detected"]}, "expected":{"state":"Alert"}},
+    {"id":"instance-isolation", "input":{"archetype":"merchant","instances":[{"id":"m1","events":["player_approached"]},{"id":"m2","events":[]}]}, "expected":{"independent_instances":true}}
+  ]
+}
