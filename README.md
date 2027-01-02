@@ -48,3 +48,11 @@ dialogue, inventory and quest conditions. See [the NPC sample guide](samples/ses
 The intent router reuses the C tokenizer from Session 2 and shared HORUG replay
 infrastructure, recognizes a controlled command set, and returns structured
 results without executing them. See [the intent sample guide](samples/session-5-intent-recognition/README.md).
+
+## Session 6: Information extraction
+
+The log extractor uses C to select candidate spans and validate entity values,
+then routes each candidate through declarative HORUG patterns. It returns JSON
+with original byte offsets and an explainable transition trace, and includes an
+annotated corpus and a conventional C pattern reference. See [the extraction
+sample guide](samples/session-6-information-extraction/README.md).
