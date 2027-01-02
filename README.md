@@ -1,35 +1,50 @@
 # HORUG spin-offs
 
-Sample applications built with EFLAM's HORUG runtime.
+Presentation-ready examples showing how to use EFLAM's HORUG runtime together
+with C. Each session's sample is kept under `samples/`.
 
-## Get the source
+## Session 1: Symbolic AI and rule-based reasoning
 
-Clone with the pinned EFLAM dependency:
+The device-diagnostics sample uses HORUG v1.1.4 to control a finite sequence of
+diagnostic stages. C implements explicit predicate semantics, facts, ordered
+rules, derived conclusions, and the explanation trace.
 
-```sh
-git clone --recurse-submodules https://github.com/Gourav-334/horug-spinoffs.git
-```
-
-If you already cloned this repository, initialize the dependency with:
-
-```sh
-git submodule update --init --recursive
-```
-
-EFLAM is pinned under `third_party/eflam` at `horug-v1.0.3`. The submodule
-provides the HORUG C headers, sources, and a bundled static archive. Rebuild
-from source to use the latest loader changes. The root CMake build compiles
-the pinned source and shared adapter; see
-[`docs/architecture.md`](docs/architecture.md) for the audited API and current
-limitations.
-
-## Build and run
+Build, test, and run it from the sample directory:
 
 ```sh
+cd samples/session-1-symbolic-diagnostics
 cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
-./build/horug_foundation examples/foundation/controller.eflam GO
+./build/symbolic_diagnostics --case configuration-failure --check-determinism
 ```
 
-The foundation example prints a structured result and a HORUG execution trace.
+See [the sample guide](samples/session-1-symbolic-diagnostics/README.md) for
+the predicate semantics, conflict policy, and comparison with the C reference
+controller.
+
+## Session 2: Natural language processing
+
+The NLP sample tokenizes and classifies a controlled English subset in C, then
+uses HORUG v1.1.4 to recognize four finite sentence patterns. It includes a
+documented valid and invalid corpus and a conventional C pattern recognizer
+for comparison. See [the NLP sample guide](samples/session-2-natural-language/README.md).
+
+## Session 3: Decision and control systems
+
+The equipment controller puts legal event transitions in HORUG and host
+actions in C. It includes interactive simulation, fault recovery, invalid
+event handling, replay and stepping trade-off notes, and a switch-case
+reference. See [the controller sample guide](samples/session-3-control-system/README.md).
+
+## Session 4: Game NPC behavioural engine
+
+Three data-driven NPC archetypes use shared per-archetype HORUG machines and
+independent instance histories. C provides the terminal world simulation,
+dialogue, inventory and quest conditions. See [the NPC sample guide](samples/session-4-npc-behaviour/README.md).
+
+## Session 5: Intent recognition
+
+The intent router reuses the C tokenizer from Session 2 and shared HORUG replay
+infrastructure, recognizes a controlled command set, and returns structured
+results without executing them. See [the intent sample guide](samples/session-5-intent-recognition/README.md).
